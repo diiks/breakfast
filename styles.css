@@ -14,30 +14,33 @@
 html {
   min-height: 100%;
   color-scheme: dark;
-  background: var(--bg);
+  background: transparent;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  min-height: 100svh;
+  min-height: 100dvh;
   padding: env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom));
   overflow-x: hidden;
-  background: var(--bg);
+  background: transparent;
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 17px;
   line-height: 1.5;
 }
 
-/* ФОН */
+/* ФОН — фиксированный слой на весь экран */
 .bg-image {
   position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   width: 100%;
   height: 100vh;
-  height: 100svh;
+  height: 100dvh;
   z-index: 0;
   background-color: #1a2a33;
   background-image: url('./bg.jpg');
@@ -51,10 +54,13 @@ body {
 
 .bg-overlay {
   position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   width: 100%;
   height: 100vh;
-  height: 100svh;
+  height: 100dvh;
   z-index: 0;
   background: linear-gradient(160deg, rgba(10, 22, 30, .55), rgba(8, 18, 26, .72));
   pointer-events: none;
@@ -262,7 +268,6 @@ h3 { font-size: 18px; font-weight: 700; margin: 6px 0 10px; }
   font-size: 16px;
 }
 
-/* СЕРДЕЧКО — МЕНЬШЕ, БЕЗ ЖЁЛТОГО ФОНА */
 .check-emoji-button {
   width: 34px;
   height: 34px;
@@ -337,7 +342,7 @@ h3 { font-size: 18px; font-weight: 700; margin: 6px 0 10px; }
 
 .hidden { display: none !important; }
 
-/* МОДАЛКИ — ТЁМНОЕ СТЕКЛО */
+/* МОДАЛКИ */
 .modal {
   width: min(calc(100% - 24px), 500px);
   max-height: 88dvh;
