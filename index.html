@@ -22,11 +22,14 @@
 
   <main id="mainContent">
 
-    <!-- РАЗДЕЛЫ / ПАПКИ -->
+    <!-- РАЗДЕЛЫ -->
     <section class="page active" id="foldersPage">
       <div class="page-heading">
         <h1>Разделы</h1>
-        <button class="primary-button" id="addFolderBtn" type="button">＋</button>
+        <div class="heading-actions">
+          <button class="icon-button" id="openDataBtn" type="button" aria-label="Данные">⚙</button>
+          <button class="primary-button" id="addFolderBtn" type="button">＋</button>
+        </div>
       </div>
 
       <input class="search-input" id="folderSearch" type="search" placeholder="Поиск по разделам и рецептам...">
@@ -35,7 +38,7 @@
       <div id="foldersEmpty" class="empty-state">Пока нет разделов. Нажми «＋».</div>
     </section>
 
-    <!-- РЕЦЕПТЫ В РАЗДЕЛЕ -->
+    <!-- РЕЦЕПТЫ -->
     <section class="page" id="recipesPage">
       <div class="page-heading">
         <button class="icon-button" id="backToFolders" type="button" aria-label="Назад">‹</button>
@@ -100,6 +103,25 @@
   </div>
 
   <div id="cookingSteps" class="cooking-steps hidden"></div>
+</dialog>
+
+<!-- ОКНО ЭКСПОРТА / ИМПОРТА -->
+<dialog id="dataDialog" class="modal glass">
+  <div class="modal-heading">
+    <h2>Рецепты</h2>
+    <button type="button" class="close-button" data-close>×</button>
+  </div>
+
+  <p class="check-question">Экспорт или импорт рецептов</p>
+
+  <button class="secondary-button" id="exportDataBtn" type="button">Экспортировать всё</button>
+  <button class="secondary-button" id="importDataBtn" type="button">Импортировать из файла</button>
+  <input type="file" id="importFileInput" accept=".json,application/json" hidden>
+
+  <label>Или вставь JSON сюда
+    <textarea id="importTextArea" rows="5" placeholder='{"folders":[...],"recipes":[...]}'></textarea>
+  </label>
+  <button class="primary-button" id="importFromTextBtn" type="button">Загрузить из текста</button>
 </dialog>
 
 <div id="toast" class="toast"></div>
