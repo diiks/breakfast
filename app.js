@@ -153,10 +153,6 @@ function deleteFolder(id) {
   showToast('Раздел удалён');
 }
 
-/* =========================================
-   RECIPES
-========================================= */
-
 function openFolder(folderId) {
   currentFolderId = folderId;
   const folder = folders.find(f => f.id === folderId);
@@ -166,6 +162,10 @@ function openFolder(folderId) {
   renderRecipes();
   showPage('recipesPage');
 }
+
+/* =========================================
+   RECIPES
+========================================= */
 
 function renderRecipes() {
   const list = $('recipesList');
@@ -275,7 +275,7 @@ function deleteRecipe(id) {
 }
 
 /* =========================================
-   CHECK INGREDIENTS + COOKING
+   CHECK INGREDIENTS
 ========================================= */
 
 function openCheckDialog(recipeId) {
@@ -323,6 +323,101 @@ function showPage(pageId) {
 }
 
 /* =========================================
+   EXPORT / IMPORT
+========================================= */
+
+function exportData() {
+  const data = {
+    app: 'BREAKFAST RECIPES',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    folders,
+    recipes
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `breakfast-recipes-${new Date().toISOString().slice(0, 10)}.json`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast('Файл экспортирован');
+}
+
+function importDataObject(data) {
+  if (!data || !Array.isArray(data.folders) || !Array.isArray(data.recipes)) {
+    showToast('Неверный формат данных');
+    return;
+  }
+
+  const incomingFolders = data.folders;
+  const incomingRecipes = data.recipes;
+
+  incomingFolders.forEach(folder => {
+    const exists = folders.find(f => f.name.toLowerCase() === String(folder.name || '').toLowerCase());
+    if (!exists) {
+      folders.push({
+        id: folder.id || uid(),
+        name: folder.name,
+        createdAt: folder.createdAt || new Date().toISOString()
+      });
+    }
+  });
+
+  incomingRecipes.forEach(recipe => {
+    const folderName = incomingFolders.find(f => f.id === recipe.folderId)?.name || '';
+    const targetFolder = folders.find(f => f.name.toLowerCase() === folderName.toLowerCase())
+      || folders.find(f => f.id === recipe.folderId)
+      || folders[0];
+
+    if (!targetFolder) return;
+
+    const exists = recipes.find(r =>
+      r.name.toLowerCase() === String(recipe.name || '').toLowerCase() &&
+      r.folderId === targetFolder.id
+    );
+    if (exists) return;
+
+    recipes.push({
+      id: recipe.id || uid(),
+      folderId: targetFolder.id,
+      name: recipe.name,
+      steps: recipe.steps || '',
+      ingredients: Array.isArray(recipe.ingredients) ? recipe.ingredients : [],
+      createdAt: recipe.createdAt || new Date().toISOString()
+    });
+  });
+
+  saveData();
+  renderFolders();
+  renderRecipes();
+  showToast('Рецепты импортированы');
+}
+
+function importFromFile(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(String(reader.result));
+      importDataObject(data);
+    } catch (error) {
+      showToast('Не удалось прочитать файл');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function importFromText(text) {
+  try {
+    const data = JSON.parse(text);
+    importDataObject(data);
+  } catch (error) {
+    showToast('Неверный JSON');
+  }
+}
+
+/* =========================================
    EVENTS
 ========================================= */
 
@@ -343,6 +438,21 @@ function bindEvents() {
 
   $('confirmRecipe')?.addEventListener('click', confirmIngredients);
   $('rejectRecipe')?.addEventListener('click', () => closeDialog('checkDialog'));
+
+  $('openDataBtn')?.addEventListener('click', () => openDialog('dataDialog'));
+  $('exportDataBtn')?.addEventListener('click', exportData);
+  $('importDataBtn')?.addEventListener('click', () => $('importFileInput')?.click());
+  $('importFileInput')?.addEventListener('change', event => {
+    importFromFile(event.target.files?.[0]);
+    event.target.value = '';
+  });
+  $('importFromTextBtn')?.addEventListener('click', () => {
+    const text = $('importTextArea')?.value.trim();
+    if (!text) { showToast('Вставь JSON'); return; }
+    importFromText(text);
+    $('importTextArea').value = '';
+    closeDialog('dataDialog');
+  });
 
   document.addEventListener('click', event => {
     const target = event.target.closest('button');
