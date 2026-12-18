@@ -15,14 +15,10 @@
 </head>
 <body>
 
-<div class="app">
+<div class="bg-image"></div>
+<div class="bg-overlay"></div>
 
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-mark">🍳</span>
-      <span>Завтрак</span>
-    </div>
-  </header>
+<div class="app">
 
   <main id="mainContent">
 
@@ -56,7 +52,7 @@
 </div>
 
 <!-- ОКНО РАЗДЕЛА -->
-<dialog id="folderDialog" class="modal">
+<dialog id="folderDialog" class="modal glass">
   <form id="folderForm">
     <div class="modal-heading">
       <h2 id="folderModalTitle">Новый раздел</h2>
@@ -68,7 +64,7 @@
 </dialog>
 
 <!-- ОКНО РЕЦЕПТА -->
-<dialog id="recipeDialog" class="modal">
+<dialog id="recipeDialog" class="modal glass">
   <form id="recipeForm">
     <div class="modal-heading">
       <h2 id="recipeModalTitle">Новый рецепт</h2>
@@ -88,7 +84,7 @@
 </dialog>
 
 <!-- ОКНО ПРОВЕРКИ ИНГРЕДИЕНТОВ -->
-<dialog id="checkDialog" class="modal">
+<dialog id="checkDialog" class="modal glass">
   <div class="modal-heading">
     <h2 id="checkTitle">Рецепт</h2>
     <button type="button" class="close-button" data-close>×</button>
