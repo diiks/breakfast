@@ -85,15 +85,11 @@ function renderFolders() {
 
   const query = ($('folderSearch')?.value || '').trim().toLowerCase();
 
-  const folderMatches = folders.filter(f =>
-    f.name.toLowerCase().includes(query)
-  );
-  const recipeMatches = recipes.filter(r =>
-    r.name.toLowerCase().includes(query)
-  );
-
-  const matchedFolderIds = new Set(folderMatches.map(f => f.id));
-  recipeMatches.forEach(r => matchedFolderIds.add(r.folderId));
+  const matchedFolderIds = new Set();
+  folders.filter(f => f.name.toLowerCase().includes(query))
+    .forEach(f => matchedFolderIds.add(f.id));
+  recipes.filter(r => r.name.toLowerCase().includes(query))
+    .forEach(r => matchedFolderIds.add(r.folderId));
 
   const visible = folders.filter(f => matchedFolderIds.has(f.id));
 
@@ -104,8 +100,8 @@ function renderFolders() {
     return `
       <article class="list-item">
         <div class="row">
-          <span class="folder-emoji">${escapeHTML(folder.emoji || '🍳')}</span>
-          <button class="row-main" data-open-folder="${folder.id}" type="button" style="background:transparent;text-align:left;padding:0;border:0;color:inherit;">
+          <button class="row-main" data-open-folder="${folder.id}" type="button"
+            style="background:transparent;text-align:left;padding:0;border:0;color:inherit;">
             <strong>${escapeHTML(folder.name)}</strong>
             <small>${count} рецептов</small>
           </button>
@@ -125,9 +121,7 @@ function openFolderDialog(id = null) {
 
   setText('folderModalTitle', folder ? 'Изменить раздел' : 'Новый раздел');
   $('folderForm')?.reset();
-  if (folder) {
-    setValue('inputFolderName', folder.name);
-  }
+  if (folder) setValue('inputFolderName', folder.name);
   openDialog('folderDialog');
 }
 
@@ -140,12 +134,7 @@ function saveFolderFromForm(event) {
     const folder = folders.find(f => f.id === editingFolderId);
     if (folder) folder.name = name;
   } else {
-    folders.push({
-      id: uid(),
-      name,
-      emoji: '🍳',
-      createdAt: new Date().toISOString()
-    });
+    folders.push({ id: uid(), name, createdAt: new Date().toISOString() });
   }
 
   editingFolderId = null;
@@ -206,11 +195,10 @@ function renderRecipes() {
   `).join('');
 }
 
-function createIngredientRow(ingredient = { emoji: '', name: '', grams: '' }) {
+function createIngredientRow(ingredient = { name: '', grams: '' }) {
   const row = document.createElement('div');
   row.className = 'ingredient-row';
   row.innerHTML = `
-    <input class="ingredient-emoji-input" maxlength="4" placeholder="🍳" value="${escapeHTML(ingredient.emoji)}">
     <input class="ingredient-name" placeholder="Ингредиент" value="${escapeHTML(ingredient.name)}">
     <input class="ingredient-grams" type="number" min="0" step="any" placeholder="г" value="${escapeHTML(ingredient.grams)}">
     <button class="row-icon-button remove-ingredient" type="button" aria-label="Удалить">×</button>
@@ -247,7 +235,6 @@ function saveRecipeFromForm(event) {
 
   const rows = [...$('ingredientsEditor').querySelectorAll('.ingredient-row')];
   const ingredients = rows.map(row => ({
-    emoji: row.querySelector('.ingredient-emoji-input').value.trim(),
     name: row.querySelector('.ingredient-name').value.trim(),
     grams: row.querySelector('.ingredient-grams').value.trim()
   })).filter(i => i.name);
@@ -299,9 +286,11 @@ function openCheckDialog(recipeId) {
   setText('checkTitle', recipe.name);
 
   const container = $('checkIngredients');
-  container.innerHTML = (recipe.ingredients || []).map(ing => `
+  container.innerHTML = (recipe.ingredients || []).map((ing, index) => `
     <div class="check-row">
-      <span class="check-emoji">${escapeHTML(ing.emoji || '🍳')}</span>
+      <button class="check-emoji-button" data-check-ingredient="${index}" type="button" aria-label="Отметить">
+        🤍
+      </button>
       <span class="check-name">${escapeHTML(ing.name)}</span>
       <span class="check-grams">${escapeHTML(ing.grams)} г</span>
     </div>
@@ -366,6 +355,11 @@ function bindEvents() {
     if (target.dataset.openRecipe) openCheckDialog(target.dataset.openRecipe);
     if (target.dataset.editRecipe) openRecipeDialog(target.dataset.editRecipe);
     if (target.dataset.deleteRecipe) deleteRecipe(target.dataset.deleteRecipe);
+
+    if (target.dataset.checkIngredient !== undefined) {
+      target.classList.toggle('active');
+      target.textContent = target.classList.contains('active') ? '❤️' : '🤍';
+    }
 
     if (target.hasAttribute('data-close')) {
       const dialog = target.closest('dialog');
