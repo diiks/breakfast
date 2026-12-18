@@ -31,13 +31,9 @@ body {
   line-height: 1.5;
 }
 
-/* ФОН — фиксированный слой на весь экран */
 .bg-image {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  top: 0; left: 0; right: 0; bottom: 0;
   width: 100%;
   height: 100vh;
   height: 100dvh;
@@ -54,10 +50,7 @@ body {
 
 .bg-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  top: 0; left: 0; right: 0; bottom: 0;
   width: 100%;
   height: 100vh;
   height: 100dvh;
@@ -90,7 +83,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   padding: 22px 18px 0;
 }
 
-/* СТЕКЛО */
 .glass {
   background: var(--glass);
   border: 1px solid var(--border);
@@ -115,6 +107,12 @@ h3 { font-size: 18px; font-weight: 700; margin: 6px 0 10px; }
   justify-content: space-between;
   gap: 12px;
   margin: 6px 0 22px;
+}
+
+.heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .primary-button {
@@ -154,7 +152,7 @@ h3 { font-size: 18px; font-weight: 700; margin: 6px 0 10px; }
   line-height: 1;
   background: rgba(255, 255, 255, .14);
   border: 1px solid var(--border);
-  font-size: 26px;
+  font-size: 22px;
 }
 
 .search-input {
@@ -222,7 +220,6 @@ h3 { font-size: 18px; font-weight: 700; margin: 6px 0 10px; }
   text-shadow: 0 1px 6px rgba(0, 0, 0, .4);
 }
 
-/* ИНГРЕДИЕНТЫ В РЕДАКТОРЕ */
 .ingredient-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 92px 42px;
@@ -242,7 +239,6 @@ h3 { font-size: 18px; font-weight: 700; margin: 6px 0 10px; }
   font-size: 17px;
 }
 
-/* ТАБЛИЦА ПРОВЕРКИ */
 .check-question {
   font-size: 17px;
   font-weight: 650;
@@ -342,7 +338,6 @@ h3 { font-size: 18px; font-weight: 700; margin: 6px 0 10px; }
 
 .hidden { display: none !important; }
 
-/* МОДАЛКИ */
 .modal {
   width: min(calc(100% - 24px), 500px);
   max-height: 88dvh;
