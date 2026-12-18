@@ -31,13 +31,9 @@ body {
   line-height: 1.5;
 }
 
-/* ФОН */
 .bg-image {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  top: 0; left: 0; right: 0; bottom: 0;
   width: 100%;
   height: 100vh;
   height: 100dvh;
@@ -54,10 +50,7 @@ body {
 
 .bg-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  top: 0; left: 0; right: 0; bottom: 0;
   width: 100%;
   height: 100vh;
   height: 100dvh;
@@ -114,6 +107,17 @@ h3 { font-size: 18px; font-weight: 700; margin: 6px 0 10px; }
   justify-content: space-between;
   gap: 12px;
   margin: 6px 0 22px;
+}
+
+.heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.heading-actions .icon-button,
+.heading-actions .primary-button {
+  flex: 0 0 auto;
 }
 
 .primary-button {
@@ -180,11 +184,11 @@ h3 { font-size: 18px; font-weight: 700; margin: 6px 0 10px; }
 
 .list-container { display: grid; gap: 12px; }
 
-/* КАРТОЧКА СПИСКА: НАЗВАНИЕ СВЕРХУ, КНОПКИ ПОД НИМ */
+/* КАРТОЧКА: НАЗВАНИЕ + КНОПКИ СПРАВА */
 .list-item {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   padding: 16px 17px;
   border-radius: 18px;
   border: 1px solid var(--border);
@@ -199,15 +203,16 @@ h3 { font-size: 18px; font-weight: 700; margin: 6px 0 10px; }
 
 .list-item .row {
   display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 10px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   width: 100%;
   min-width: 0;
 }
 
-.row-main {
-  width: 100%;
+.list-item .row-main {
+  flex: 1;
   min-width: 0;
   text-align: left;
   background: transparent;
@@ -216,44 +221,29 @@ h3 { font-size: 18px; font-weight: 700; margin: 6px 0 10px; }
   color: inherit;
 }
 
-.row-main strong {
+.list-item .row-main strong {
   display: block;
-  font-weight: 750;
   font-size: 17px;
   line-height: 1.3;
+  font-weight: 750;
   white-space: normal;
-  overflow: visible;
-  text-overflow: clip;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.row-main small {
+.list-item .row-main small {
   display: block;
-  color: var(--muted);
-  font-size: 13px;
   margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
 }
 
-.row-actions,
-.item-actions {
+.list-item .row-actions {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  width: 100%;
-  justify-content: flex-start;
-}
-
-.row-icon-button,
-.item-actions .small-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  line-height: 1;
-  border-radius: 11px;
-  color: #d5efec;
-  background: rgba(0, 0, 0, .3);
-  border: 1px solid var(--border);
+  flex: 0 0 auto;
+  margin-top: 0;
 }
 
 .row-icon-button,
@@ -266,15 +256,15 @@ h3 { font-size: 18px; font-weight: 700; margin: 6px 0 10px; }
   min-width: 38px;
   height: 38px;
   font-size: 18px;
-}
-
-.item-actions .small-button.edit-product,
-.item-actions .small-button.edit-recipe {
-  min-width: 78px;
-  height: 38px;
-  padding: 0 12px;
-  font-size: 13px;
-  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+  border-radius: 11px;
+  color: #d5efec;
+  background: rgba(0, 0, 0, .3);
+  border: 1px solid var(--border);
 }
 
 .empty-state {
@@ -410,7 +400,6 @@ h3 { font-size: 18px; font-weight: 700; margin: 6px 0 10px; }
 
 .hidden { display: none !important; }
 
-/* МОДАЛКИ */
 .modal {
   width: min(calc(100% - 24px), 500px);
   max-height: 88dvh;
